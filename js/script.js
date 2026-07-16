@@ -46,6 +46,12 @@ const initContactForm = () => {
     status.className = 'mt-3 text-center text-muted';
 
     const formData = new FormData(form);
+    const nextInput = form.querySelector('input[name="_next"]');
+
+    if (nextInput) {
+      const currentUrl = `${window.location.origin}${window.location.pathname}${window.location.search}`;
+      nextInput.value = currentUrl;
+    }
 
     try {
       const response = await fetch('https://formsubmit.co/ajax/mfeitosaudan@gmail.com', {
